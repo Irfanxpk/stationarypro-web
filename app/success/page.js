@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { CheckCircle } from "lucide-react";
+import { Suspense } from "react";
 
-export default function SuccessPage() {
+function SuccessContent() {
     const params = useSearchParams();
     const orderId = params.get("orderId");
 
@@ -31,5 +32,13 @@ export default function SuccessPage() {
                 Continue Shopping
             </Link>
         </div>
+    );
+}
+
+export default function SuccessPage() {
+    return (
+        <Suspense fallback={<div className="text-center mt-20">Loading...</div>}>
+            <SuccessContent />
+        </Suspense>
     );
 }
